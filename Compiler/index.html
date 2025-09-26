@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HTML + CSS Compiler</title>
+    <link rel="stylesheet" href="CSS/style.css">
+</head>
+
+<body>
+    <header>
+        🧪 Online HTML + CSS Compiler
+    </header>
+
+    <div class="editor-container">
+        <div class="panel">
+            <label><strong>HTML</strong></label>
+            <textarea id="html" placeholder="Type HTML here..."></textarea>
+        </div>
+        <div class="panel">
+            <label><strong>CSS</strong></label>
+            <textarea id="css" placeholder="Type CSS here..."></textarea>
+            <button onclick="runCode()">Run Code ▶️</button>
+        </div>
+    </div>
+
+    <div class="output">
+        <iframe id="output"></iframe>
+    </div>
+
+    <script>
+        function runCode() {
+            const html = document.getElementById("html").value;
+            const css = `<style>${document.getElementById("css").value}</style>`;
+            const output = document.getElementById("output");
+
+            output.srcdoc = html + css;
+        }
+    </script>
+</body>
+
+</html>
